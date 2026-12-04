@@ -1,0 +1,63 @@
+{
+ "generated": "2026-12-04 20:29",
+ "verdict": [
+  "FTSE 100, 2026-09-30 to 2026-12-04 (48 trading days with trades), today's live rules (fill check, stop at most 0.5% from the fill, target left at least the stop, half-target exit), 15-minute data delay. A variant helps only if it beats L in both halves and a sign-flip test says luck would do as well under 5% of the time.",
+  "L. Today's live rules (0.5% stop cap, half target; baseline): 105 trades, \u00a3-6.02 (-5.7p a trade; first half \u00a3-7.22, second \u00a3+1.20); 42% winning days.",
+  "J. As L, skip targets under half a typical day's move: HELPS. 65 trades, \u00a3-1.18 (-1.8p a trade; first half \u00a3-3.40, second \u00a3+2.22); 33% winning days; luck as good 4%.",
+  "W. As L, but the old 0.9% stop cap: does not help. 257 trades, \u00a3-17.12 (-6.7p a trade; first half \u00a3-11.13, second \u00a3-6.00); 35% winning days; luck as good 90%.",
+  "Under the 0.9% cap, trades with stops between 0.5% and 0.9%: 134 trades, \u00a3-12.34 (-9.2p a trade); stops of 0.5% or less: 123 trades, \u00a3-4.79."
+ ],
+ "variants": [
+  {
+   "Variant": "L. Today's live rules (0.5% stop cap, half target; baseline)",
+   "Days": 48,
+   "Trades": 105,
+   "Total (\u00a3)": -6.018593496908189,
+   "Per trade (\u00a3)": -0.05731993806579228,
+   "First half (\u00a3)": -7.218908824348597,
+   "Second half (\u00a3)": 1.2003153274404081,
+   "Winning days": 0.4166666666666667,
+   "Worst day (\u00a3)": -2.0919122972242956,
+   "Best day (\u00a3)": 1.4476361195206753,
+   "Split at": "2026-11-03",
+   "Better than L: first half": null,
+   "Better than L: second half": null,
+   "Luck as good": null,
+   "Helps": null
+  },
+  {
+   "Variant": "J. As L, skip targets under half a typical day's move",
+   "Days": 48,
+   "Trades": 65,
+   "Total (\u00a3)": -1.178886987468068,
+   "Per trade (\u00a3)": -0.018136722884124126,
+   "First half (\u00a3)": -3.4038225752943987,
+   "Second half (\u00a3)": 2.224935587826331,
+   "Winning days": 0.3333333333333333,
+   "Worst day (\u00a3)": -1.2650340190319658,
+   "Best day (\u00a3)": 1.4476361195206753,
+   "Split at": "2026-11-03",
+   "Better than L: first half": true,
+   "Better than L: second half": true,
+   "Luck as good": 0.0423,
+   "Helps": true
+  },
+  {
+   "Variant": "W. As L, but the old 0.9% stop cap",
+   "Days": 48,
+   "Trades": 257,
+   "Total (\u00a3)": -17.12369227759334,
+   "Per trade (\u00a3)": -0.06662915283110249,
+   "First half (\u00a3)": -11.125335447415644,
+   "Second half (\u00a3)": -5.998356830177699,
+   "Winning days": 0.3541666666666667,
+   "Worst day (\u00a3)": -3.158449811752284,
+   "Best day (\u00a3)": 3.525203559793721,
+   "Split at": "2026-11-03",
+   "Better than L: first half": false,
+   "Better than L: second half": false,
+   "Luck as good": 0.8987,
+   "Helps": false
+  }
+ ]
+}

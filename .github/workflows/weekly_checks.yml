@@ -1,0 +1,40 @@
+# FTSE Weekly Checks (4 Dec 2026): small targets and the 0.5% stop cap
+# (ftse_weekly_checks_backtest.py). Runs on a push to the weekly-checks-dec4 branch; saves results to that branch.
+
+name: FTSE Weekly Checks
+
+on:
+  push:
+    branches: [weekly-checks-dec4]
+    paths: [ftse_weekly_checks_backtest.py, .github/workflows/weekly_checks.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ftse-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install packages
+        run: pip install -r requirements.txt
+      - name: Run backtest
+        run: python -u ftse_weekly_checks_backtest.py --out results/ftse_weekly_checks.xlsx
+      - name: Save results to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add results/ftse_weekly_checks.xlsx results/ftse_weekly_checks.json results/ftse_weekly_checks_trades.csv
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git commit -m "Weekly checks $(TZ=Europe/London date '+%Y-%m-%d %H:%M')"
+          git push origin HEAD:weekly-checks-dec4

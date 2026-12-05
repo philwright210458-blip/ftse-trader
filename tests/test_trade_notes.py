@@ -96,6 +96,19 @@ class NoteTradeTests(unittest.TestCase):
         self.assertEqual((row["picker_view"], row["picker_reason"]), ("Avoid", "Results today"))
         self.assertEqual(row["news_day"], "Yes")
 
+    def test_calendar_and_movers_labels(self):
+        row = tn.note_trade(trade(), outcome(), self.m15, self.daily, pd.Series(dtype=float), pd.DataFrame(), None)
+        self.assertEqual((row["event_day"], row["event_type"], row["mover_expect"]),
+                         ("No calendar file", "", "No movers file"))
+        row = tn.note_trade(trade(), outcome(), self.m15, self.daily, pd.Series(dtype=float), pd.DataFrame(), None,
+                            events={"A.L": [("Results", "Q3"), ("Ex-dividend", "")]},
+                            movers={"A.L": {"move_pct": -3.5, "expect": "Turn back", "why": "", "news_type": ""}})
+        self.assertEqual((row["event_day"], row["event_type"], row["mover_expect"]),
+                         ("Yes", "Ex-dividend; Results", "Turn back"))
+        row = tn.note_trade(trade(), outcome(), self.m15, self.daily, pd.Series(dtype=float), pd.DataFrame(), None,
+                            events={}, movers={})
+        self.assertEqual((row["event_day"], row["mover_expect"]), ("No", "Not a mover"))
+
     def test_up_trend_and_trends_agreeing(self):
         rising = flat_history()
         rising["close"] = [100 + 0.05 * i for i in range(len(rising))]

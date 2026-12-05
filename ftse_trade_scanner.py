@@ -1000,6 +1000,19 @@ def main() -> None:
     fresh = [setup for setup in all_setups if not setup.stale]
     annotate_conflicts(fresh)
     rule_excluded = 0 if args.no_entry_rules else apply_entry_rules(fresh)
+    research_note = ""
+    research_from = settings.get("research_skips_from")
+    if research_from and info.day >= str(research_from):
+        from ftse_research import apply_research, load_events, load_movers
+        events, movers = load_events(data_dir, info.day), load_movers(data_dir, info.day)
+        try:
+            min_conf = int(settings.get("movers_min_confidence") or 4)
+        except (TypeError, ValueError):
+            min_conf = 4
+        research_skipped = apply_research(fresh, events, movers, min_conf)
+        research_note = (f"Research skips: {research_skipped} idea(s) skipped"
+                         f" (calendar file {'missing' if events is None else 'read'},"
+                         f" movers file {'missing' if movers is None else 'read'}).")
     picker_skipped, picker_note = 0, ""
     if args.picker != "off":
         from ftse_picker import apply_views, load_views
@@ -1047,6 +1060,8 @@ def main() -> None:
           f"{sum(s.conflict for s in selected)} conflicting/weaker excluded from Top Trades.")
     if rule_excluded:
         print(f"{rule_excluded} setup(s) excluded by the entry rules (seen both ways, no rejection candle, or reclaim too shallow).")
+    if research_note:
+        print(research_note)
     if picker_note:
         print(picker_note)
     if info.data_check:

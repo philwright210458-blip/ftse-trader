@@ -16,6 +16,11 @@ scanner behaves exactly as before until Phil agrees to switch one on.
       Small-target skip (Phil, 5 Dec 2026; plan step 14): at the fill, skip a trade whose full target is under this
       multiple of the share's typical daily move (0.5 = half). 60-day replay: -1.8p v -5.7p a trade. null = off.
 
+  research_skips_from, movers_min_confidence
+      Research skips (Phil, 5 Dec 2026; plan steps 15-16): from this date (YYYY-MM-DD) the scanner skips every idea
+      on a share with Results or a Trading update today, and ideas against a movers call with confidence at least
+      movers_min_confidence (see ftse_research.py). null = off.
+
 A missing or broken file means every setting is off.
 """
 
@@ -28,7 +33,8 @@ SETTINGS_PATH = Path(__file__).parent / "config" / "scanner.json"
 DEFAULTS = {"ignore_partial_candles": False, "data_delay_minutes": 15, "chase_limit_pct": None, "chase_from": None,
             "no_breakouts_before": None, "max_stop_pct": None, "min_target_vs_stop": None, "fill_rules_from": None,
             "target_fraction": None, "target_fraction_from": None, "tight_stop_pct": None, "tight_stop_from": None,
-            "min_target_vs_daily_move": None, "small_target_daily_from": None}
+            "min_target_vs_daily_move": None, "small_target_daily_from": None,
+            "research_skips_from": None, "movers_min_confidence": 4}
 
 
 def load(path: Path = SETTINGS_PATH) -> dict:
@@ -111,6 +117,9 @@ def describe(settings: dict) -> str:
         on.append(f"skip when the target is under {fill['min_target_vs_daily_move']:g}x the typical daily move (from {fill['daily_move_from']})")
     if fill.get("target_fraction"):
         on.append(f"take profit at {fill['target_fraction']:.0%} of the target (from {fill['target_fraction_from']})")
+    if settings.get("research_skips_from"):
+        on.append(f"skip ideas on results / trading-update days and against strong movers calls "
+                  f"(confidence {settings.get('movers_min_confidence')}+, from {settings['research_skips_from']})")
     if settings.get("no_breakouts_before"):
         on.append(f"no breakout trades before {settings['no_breakouts_before']}")
     return "Scanner settings on: " + "; ".join(on) if on else "Scanner settings: all off (as before)."

@@ -82,5 +82,51 @@ class ResearchFileTests(unittest.TestCase):
         self.assertEqual(sorted(table.reset_index().columns), sorted(dm.COLUMNS))
 
 
+class ResearchSkipTests(unittest.TestCase):
+    def setup(self, ticker, direction):
+        from types import SimpleNamespace
+        return SimpleNamespace(ticker=ticker, direction=direction, conflict=False, conflict_note="")
+
+    def test_results_and_trading_update_skip_both_ways(self):
+        events = {"BP.L": [("Results", "Q3")], "SHEL.L": [("Ex-dividend", "")], "AZN.L": [("Trading update", "")]}
+        self.assertIn("results", research.skip_reason(events, None, "bp.l", "Long"))
+        self.assertIn("results", research.skip_reason(events, None, "BP.L", "Short"))
+        self.assertIn("trading update", research.skip_reason(events, None, "AZN.L", "Short"))
+        self.assertEqual(research.skip_reason(events, None, "SHEL.L", "Long"), "")   # ex-dividend not skipped
+        self.assertEqual(research.skip_reason(None, None, "BP.L", "Long"), "")
+
+    def test_movers_skip_only_against_strong_calls(self):
+        movers = {"UP.L": {"move_pct": 4.0, "expect": "Carry on", "confidence": 4},
+                  "DOWN.L": {"move_pct": -5.0, "expect": "Turn back", "confidence": 5},
+                  "WEAK.L": {"move_pct": 4.0, "expect": "Carry on", "confidence": 3},
+                  "MAYBE.L": {"move_pct": 4.0, "expect": "Unclear", "confidence": 5}}
+        self.assertIn("rise", research.skip_reason(None, movers, "UP.L", "Short"))
+        self.assertEqual(research.skip_reason(None, movers, "UP.L", "Long"), "")
+        self.assertIn("rise", research.skip_reason(None, movers, "DOWN.L", "Short"))  # expected to bounce back up
+        self.assertEqual(research.skip_reason(None, movers, "DOWN.L", "Long"), "")
+        self.assertEqual(research.skip_reason(None, movers, "WEAK.L", "Short"), "")
+        self.assertEqual(research.skip_reason(None, movers, "MAYBE.L", "Short"), "")
+        self.assertIn("rise", research.skip_reason(None, movers, "WEAK.L", "Short", min_confidence=3))
+
+    def test_apply_marks_conflicts_with_a_note(self):
+        ideas = [self.setup("BP.L", "Long"), self.setup("X.L", "Long"), self.setup("BP.L", "Short")]
+        ideas[2].conflict, ideas[2].conflict_note = True, "Weaker."
+        n = research.apply_research(ideas, {"BP.L": [("Results", "")]}, {})
+        self.assertEqual(n, 1)
+        self.assertEqual([i.conflict for i in ideas], [True, False, True])
+        self.assertTrue(ideas[0].conflict_note.startswith("Research skip: Calendar: results today"))
+        self.assertIn("Research skip", ideas[2].conflict_note)
+
+    def test_movers_confidence_loaded(self):
+        folder = Path(tempfile.mkdtemp())
+        path = research.research_path(folder, "2026-12-07", "movers.csv")
+        path.parent.mkdir(parents=True)
+        pd.DataFrame([{"day": "2026-12-07", "ticker": "A.L", "move_pct": "3", "expect": "Carry on", "confidence": "4"},
+                      {"day": "2026-12-07", "ticker": "B.L", "move_pct": "3", "expect": "Carry on", "confidence": "?"}]
+                     ).to_csv(path, index=False)
+        movers = research.load_movers(folder, "2026-12-07")
+        self.assertEqual((movers["A.L"]["confidence"], movers["B.L"]["confidence"]), (4, None))
+
+
 if __name__ == "__main__":
     unittest.main()

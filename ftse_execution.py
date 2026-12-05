@@ -79,6 +79,21 @@ def market_stamp(value) -> pd.Timestamp:
     return stamp.tz_localize(UK_TZ) if stamp.tzinfo is None else stamp.tz_convert(UK_TZ)
 
 
+TYPICAL_MOVE_DAYS = 10
+
+
+def typical_daily_move_pct(frame: pd.DataFrame, day: pd.Timestamp, days: int = TYPICAL_MOVE_DAYS) -> float | None:
+    """Median (high - low) / open, in %, over the `days` sessions before `day` (as ftse_trade_scanner's target cap)."""
+    earlier = frame[frame.index.date < day.date()]
+    if earlier.empty:
+        return None
+    by_day = earlier.groupby(earlier.index.date).agg(high=("high", "max"), low=("low", "min"), open=("open", "first"))
+    previous = by_day.tail(days)
+    if len(previous) < days:
+        return None
+    return float(((previous["high"] - previous["low"]) / previous["open"] * 100).median())
+
+
 def simulate(side: str, stop: float, target: float, signal_close: pd.Timestamp,
              data: pd.DataFrame, horizon: int, now: pd.Timestamp, interval: str = "15m",
              daily: pd.DataFrame | None = None, planned_entry: float | None = None,
@@ -86,7 +101,8 @@ def simulate(side: str, stop: float, target: float, signal_close: pd.Timestamp,
              max_stop_pct: float | None = None, min_target_vs_stop: float | None = None,
              fill_rules_from: str | None = None, target_fraction: float | None = None,
              target_fraction_from: str | None = None, tight_stop_pct: float | None = None,
-             tight_stop_from: str | None = None) -> Sim:
+             tight_stop_from: str | None = None, min_target_vs_daily_move: float | None = None,
+             daily_move_from: str | None = None) -> Sim:
     """Conservative completed-bar simulation from actual signal availability.
 
     `signal_close` is the later of the signal candle close and scan availability.
@@ -168,6 +184,13 @@ def simulate(side: str, stop: float, target: float, signal_close: pd.Timestamp,
         # trade whose stop is more than tight_stop_pct % from the fill. Earlier trades keep the 0.9% cap.
         if risk_pct > tight_stop_pct:
             return Sim("skipped", "wide_stop", fill=fill, fill_risk_pct=risk_pct, observed_at=first.isoformat())
+    if min_target_vs_daily_move is not None and daily_move_from and available.date().isoformat() >= daily_move_from:
+        # Small-target skip (setting, Phil 5 Dec 2026, plan step 14): skip a trade whose full target at the fill is
+        # under min_target_vs_daily_move x the share's typical daily move (median high-low of the 10 sessions before
+        # the fill day, as % of the open). Without 10 earlier sessions in the data, the rule does not apply.
+        typical = typical_daily_move_pct(complete[complete.index < first], first)
+        if typical and abs(target - fill) / fill * 100 < min_target_vs_daily_move * typical:
+            return Sim("skipped", "tiny_target", fill=fill, fill_risk_pct=risk_pct, observed_at=first.isoformat())
     if target_fraction is not None and target_fraction_from and available.date().isoformat() >= target_fraction_from:
         # Take profit early (setting, agreed by Phil 12 Nov 2026): aim for this fraction of the way from the actual
         # fill to the scanner's target (0.5 = half the target). Checked after the fill rules, which use the full target.

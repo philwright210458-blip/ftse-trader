@@ -796,13 +796,14 @@ def build_workbook(info: RunInfo, all_setups: list[TradeSetup], selected: list[T
 
 
 def todays_mock_trades(data_dir: Path, info: "RunInfo", interval: str) -> list[dict]:
-    """Today's live mock trades, each with its progress so far (one small price download per trade)."""
+    """Today's live mock trades, each with its progress so far (one small price download per trade). A month of
+    candles, so the small-target skip (from 7 Dec 2026) can measure the share's typical daily move."""
     from ftse_live_mock import LIVE_FILENAME, mock_progress, read_live
     live = read_live(Path(data_dir) / LIVE_FILENAME)
     rows = live[live["day"] == info.day].to_dict("records") if not live.empty else []
     for row in rows:
         try:
-            data = drop_untraded_bars(completed_candles(fetch_data(row["ticker"], interval, "5d"), interval))
+            data = drop_untraded_bars(completed_candles(fetch_data(row["ticker"], interval, "1mo"), interval))
         except Exception:
             data = None
         # Observe up to the newest candle this scan actually received, not the wall clock: Yahoo often

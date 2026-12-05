@@ -155,7 +155,8 @@ def mock_progress(row: dict, data: pd.DataFrame | None, minutes: int = 15,
                             "thin_stop": "Skipped: stop too close at entry",
                             "chased": "Skipped: entry too far past the 9 EMA",
                             "wide_stop": "Skipped: stop too far away (over the stop limit)",
-                            "small_target": "Skipped: target left smaller than the stop"}.get(sim.outcome, "Skipped: outside entry rules")
+                            "small_target": "Skipped: target left smaller than the stop",
+                            "tiny_target": "Skipped: target under half a typical day's move"}.get(sim.outcome, "Skipped: outside entry rules")
         return result
     if sim.state == "waiting":
         return result

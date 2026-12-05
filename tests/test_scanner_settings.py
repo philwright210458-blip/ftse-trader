@@ -221,3 +221,49 @@ class TightStopTests(unittest.TestCase):
         self.assertIn("0.5% away at the fill (from 2026-11-19)", fs.describe(settings))
         live = fs.fill_kwargs(fs.load())
         self.assertEqual((live["tight_stop_pct"], live["tight_stop_from"]), (0.5, "2026-11-19"))
+
+
+class SmallTargetDailyMoveTests(unittest.TestCase):
+    """Small-target skip (Phil, 5 Dec 2026): skip a target under half the typical daily move."""
+
+    def setUp(self):
+        days = [d for d in pd.bdate_range("2026-10-19", "2026-10-30")]          # 10 earlier sessions
+        frames = []
+        for d in days:
+            day = candles([100.0] * 34, start=f"{d.date()} 08:00")
+            day.iloc[5, day.columns.get_loc("high")] = 101.0                   # 2% high-low range each day
+            day.iloc[6, day.columns.get_loc("low")] = 99.0
+            frames.append(day)
+        frames.append(candles([100.0] * 12 + [101.0] * 22))                     # trade day: entry opens at 101
+        self.data = pd.concat(frames)
+        self.signal = pd.Timestamp("2026-11-02 11:00", tz=UK)
+        self.now = pd.Timestamp("2026-11-02 17:00", tz=UK)
+        self.rules = {"min_target_vs_daily_move": 0.5, "daily_move_from": "2026-11-01"}
+
+    def sim(self, target, data=None, **rules):
+        return simulate("Long", 100.6, target, self.signal, self.data if data is None else data, 1, self.now,
+                        "15m", **rules)
+
+    def test_small_target_is_skipped(self):
+        result = self.sim(101.8, **self.rules)                                   # 0.79% < half of 2%
+        self.assertEqual((result.status, result.outcome), ("skipped", "tiny_target"))
+        self.assertEqual(self.sim(101.8).status, "done")                         # off by default
+
+    def test_big_target_is_kept(self):
+        self.assertNotEqual(self.sim(102.5, **self.rules).outcome, "tiny_target")  # 1.49%
+
+    def test_not_before_start_date_or_without_history(self):
+        self.assertNotEqual(self.sim(101.8, min_target_vs_daily_move=0.5, daily_move_from="2026-11-03").outcome,
+                            "tiny_target")
+        short = self.data[self.data.index >= pd.Timestamp("2026-10-26", tz=UK)]   # only 5 earlier sessions
+        self.assertNotEqual(self.sim(101.8, data=short, **self.rules).outcome, "tiny_target")
+
+    def test_settings_and_labels(self):
+        settings = {**fs.DEFAULTS, "min_target_vs_daily_move": 0.5, "small_target_daily_from": "2026-11-01"}
+        self.assertEqual(fs.fill_kwargs(settings), self.rules)
+        self.assertIn("typical daily move", fs.describe(settings))
+        row = {"signal_time": "2026-11-02 11:00:00", "data_time": "", "direction": "Long", "stop": 100.6,
+               "target": 101.8, "entry": 101.0}
+        with mock.patch.object(fs, "load", return_value=settings):
+            result = lm.mock_progress(row, self.data, now=self.now)
+        self.assertEqual(result["status"], "Skipped: target under half a typical day's move")

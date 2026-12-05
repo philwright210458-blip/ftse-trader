@@ -12,6 +12,10 @@ scanner behaves exactly as before until Phil agrees to switch one on.
       "HH:MM": the live trader takes no Breakout (reclaim) ideas from scans that run before this time (the
       opening gap). Range ideas are unaffected. null = off.
 
+  min_target_vs_daily_move, small_target_daily_from
+      Small-target skip (Phil, 5 Dec 2026; plan step 14): at the fill, skip a trade whose full target is under this
+      multiple of the share's typical daily move (0.5 = half). 60-day replay: -1.8p v -5.7p a trade. null = off.
+
 A missing or broken file means every setting is off.
 """
 
@@ -23,7 +27,8 @@ from pathlib import Path
 SETTINGS_PATH = Path(__file__).parent / "config" / "scanner.json"
 DEFAULTS = {"ignore_partial_candles": False, "data_delay_minutes": 15, "chase_limit_pct": None, "chase_from": None,
             "no_breakouts_before": None, "max_stop_pct": None, "min_target_vs_stop": None, "fill_rules_from": None,
-            "target_fraction": None, "target_fraction_from": None, "tight_stop_pct": None, "tight_stop_from": None}
+            "target_fraction": None, "target_fraction_from": None, "tight_stop_pct": None, "tight_stop_from": None,
+            "min_target_vs_daily_move": None, "small_target_daily_from": None}
 
 
 def load(path: Path = SETTINGS_PATH) -> dict:
@@ -80,6 +85,9 @@ def fill_kwargs(settings: dict) -> dict:
     tight, tight_from = _number(settings.get("tight_stop_pct")), settings.get("tight_stop_from")
     if tight and tight_from:
         kwargs.update({"tight_stop_pct": tight, "tight_stop_from": str(tight_from)})
+    daily, daily_from = _number(settings.get("min_target_vs_daily_move")), settings.get("small_target_daily_from")
+    if daily and daily_from:
+        kwargs.update({"min_target_vs_daily_move": daily, "daily_move_from": str(daily_from)})
     fraction, fraction_from = _number(settings.get("target_fraction")), settings.get("target_fraction_from")
     if fraction and fraction < 1 and fraction_from:
         kwargs.update({"target_fraction": fraction, "target_fraction_from": str(fraction_from)})
@@ -99,6 +107,8 @@ def describe(settings: dict) -> str:
         on.append(f"skip stops more than {fill['tight_stop_pct']}% away at the fill (from {fill['tight_stop_from']})")
     if fill.get("min_target_vs_stop"):
         on.append(f"skip when the target left is less than {fill['min_target_vs_stop']}x the stop (from {fill['fill_rules_from']})")
+    if fill.get("min_target_vs_daily_move"):
+        on.append(f"skip when the target is under {fill['min_target_vs_daily_move']:g}x the typical daily move (from {fill['daily_move_from']})")
     if fill.get("target_fraction"):
         on.append(f"take profit at {fill['target_fraction']:.0%} of the target (from {fill['target_fraction_from']})")
     if settings.get("no_breakouts_before"):

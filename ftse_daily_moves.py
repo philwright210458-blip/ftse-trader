@@ -9,6 +9,10 @@ change_pct = close against the previous close (what news sites quote, e.g. "+13%
 open_to_close_pct = from the 08:00 open to the close (how the picker is scored: a Buy is right when the
 share closed above its open, a Sell when below; Avoid and no view are not scored).
 
+From 7 Dec 2026 (plan step 16) two more columns score the movers agent (scan_data/research/<day>/movers.csv):
+mover_expect is its Carry on / Turn back / Unclear call for the share today, and mover_right says whether
+today's open-to-close move went that way (Carry on = same direction as yesterday's move).
+
 The morning picker reads the previous trading day's file to see the biggest movers and its own
 scorecard. The scanner does not use it.
 
@@ -33,16 +37,18 @@ import pandas as pd
 
 import ftse_trade_scanner as sc
 from ftse_picker import load_views
+from ftse_research import load_movers, mover_right
 
 COLUMNS = ["day", "ticker", "company", "prev_close", "open", "high", "low", "close", "change_pct",
-           "open_to_close_pct", "picker_view", "picker_right", "picker_net_gbp"]
+           "open_to_close_pct", "picker_view", "picker_right", "picker_net_gbp",
+           "mover_expect", "mover_right"]
 STAKE, SPREAD_BET_COST_PCT = 100.0, 0.10
 TRADE_COLUMNS = ["day", "ticker", "company", "view", "open", "close", "move_pct", "gross_gbp", "costs_gbp", "net_gbp"]
 TRADES_FILE = "picker_trades.csv"
 
 
 def day_moves(frames: dict[str, pd.DataFrame], names: dict[str, str], day: str,
-              views: dict[str, tuple[str, str]] | None) -> pd.DataFrame:
+              views: dict[str, tuple[str, str]] | None, movers: dict | None = None) -> pd.DataFrame:
     rows = []
     for ticker, frame in frames.items():
         if frame is None or frame.empty:
@@ -69,9 +75,17 @@ def day_moves(frames: dict[str, pd.DataFrame], names: dict[str, str], day: str,
                      "high": round(h, 4), "low": round(l, 4), "close": round(c, 4),
                      "change_pct": round((c / prev - 1) * 100, 2) if math.isfinite(prev) and prev > 0 else None,
                      "open_to_close_pct": round(move * 100, 2), "picker_view": view, "picker_right": right,
-                     "picker_net_gbp": net})
+                     "picker_net_gbp": net, **_mover(movers, ticker, move * 100)})
     table = pd.DataFrame(rows, columns=COLUMNS)
     return table.sort_values("change_pct", ascending=False, na_position="last").reset_index(drop=True)
+
+
+def _mover(movers: dict | None, ticker: str, open_to_close: float) -> dict:
+    """The movers agent's call on this share today and whether it was right (from 7 Dec 2026)."""
+    found = (movers or {}).get(ticker.upper())
+    if not found:
+        return {"mover_expect": "", "mover_right": ""}
+    return {"mover_expect": found["expect"], "mover_right": mover_right(found["expect"], found["move_pct"], open_to_close)}
 
 
 def picker_trades(table: pd.DataFrame) -> pd.DataFrame:
@@ -110,7 +124,7 @@ def main() -> None:
     names = {c.yahoo_ticker: c.company for c in universe}
     frames = sc.fetch_many(list(names), "1d", "10d")
     data_dir = Path(args.data_dir)
-    table = day_moves(frames, names, day, load_views(data_dir, day))
+    table = day_moves(frames, names, day, load_views(data_dir, day), load_movers(data_dir, day))
     if table.empty:
         print(f"No daily prices for {day} (not a trading day, or Yahoo not updated yet). Nothing saved.")
         sys.exit(0)
@@ -120,6 +134,9 @@ def main() -> None:
     scored = table[table["picker_right"].isin(["Yes", "No"])]
     score = f"; picker {int((scored['picker_right'] == 'Yes').sum())} of {len(scored)} calls right" if len(scored) else ""
     top, bottom = table.iloc[0], table.dropna(subset=["change_pct"]).iloc[-1]
+    calls = table[table["mover_right"].isin(["Yes", "No"])]
+    if len(calls):
+        score += f"; movers agent {int((calls['mover_right'] == 'Yes').sum())} of {len(calls)} carry-on / turn-back calls right"
     every = save_picker_trades(data_dir, day, picker_trades(table))
     today = every[every["day"] == day]
     if len(every):

@@ -35,7 +35,10 @@ counterfactual_gbp saying what it would have done had it been entered. So the re
 fill check removes losers or cuts winners. Totals of real results must use entered = "Yes" rows only.
 
 Context and results:
-  news_day, picker_view, picker_reason, gap_pct, higher_tf_state (daily 50-day / 4-hour 200 SMA),
+  news_day (guessed from the picker's reason), event_day / event_type (from 7 Dec 2026: the calendar agent's
+  results, trading update or ex-dividend events for the share that day), mover_expect (from 7 Dec 2026: the movers
+  agent's Carry on / Turn back / Unclear call if the share was one of yesterday's big movers), picker_view,
+  picker_reason, gap_pct, higher_tf_state (daily 50-day / 4-hour 200 SMA),
   signal_volume_ratio, mfe_pct / mae_pct (furthest for / against while open), close_outcome_gbp,
   half_target_result / half_target_gbp (from 4 Nov 2026: the result had it taken profit at half the target),
   entry_stop_result / entry_stop_gbp (from 6 Nov 2026: the result had the stop moved to the entry price once the
@@ -67,6 +70,7 @@ import ftse_settings
 import ftse_trade_scanner as sc
 from ftse_execution import completed_candles, drop_untraded_bars, simulate
 from ftse_picker import load_views
+from ftse_research import event_labels, load_events, load_movers, mover_label
 
 NOTES_FILE = "trade_notes.csv"
 SKIP_REASONS = {"thin_stop": ("No: fill check", "skipped: thin stop"),
@@ -99,7 +103,7 @@ COLUMNS = [
     "fill_vs_zone", "fill_zone_margin_pct", "signal_intact",
     "regime", "ema_state", "flip_count_60m",
     # context
-    "news_day", "picker_view", "picker_reason", "gap_pct",
+    "news_day", "event_day", "event_type", "mover_expect", "picker_view", "picker_reason", "gap_pct",
     "higher_tf_state", "daily_trend", "daily_vs_sma50_pct", "trend_4h", "vs_4h_sma200_pct", "trends_agreeing",
     "ema9", "sma20", "ema9_sma20_gap_pct", "sma20_slope_pct", "fill_vs_ema9_pct", "ema_chase_pct", "signal_volume_ratio",
     # what happened
@@ -302,7 +306,8 @@ def breakeven_result(path: pd.DataFrame, fill: float, stop: float, target: float
 
 def note_trade(trade: dict, outcome: dict, m15: pd.DataFrame, daily: pd.DataFrame,
                closes_4h: pd.Series, setups_day: pd.DataFrame, views: dict | None,
-               zone_info: tuple | None = None) -> dict | None:
+               zone_info: tuple | None = None, events: dict | None = None,
+               movers: dict | None = None) -> dict | None:
     """The checklist for one completed trade, or None when the candles needed are missing.
 
     m15: completed 15-minute candles in London time (zero-volume candles removed).
@@ -310,6 +315,7 @@ def note_trade(trade: dict, outcome: dict, m15: pd.DataFrame, daily: pd.DataFram
     views: that day's picker views (None = no picker file).
     zone_info: (zone_low, zone_high, first touch, touches) when the caller already knows the zone (backtests);
     otherwise the zone comes from setups_day and is rebuilt from the candles.
+    events, movers: that day's research files (ftse_research; None = no file that day).
     """
     day = str(trade["day"])
     direction = trade["direction"]
@@ -457,7 +463,9 @@ def note_trade(trade: dict, outcome: dict, m15: pd.DataFrame, daily: pd.DataFram
         "signal_intact": signal_intact(str(trade.get("setup", "")), place),
         "regime": regime_label(ema_state, flips, d_pct, h4_pct, d_trend, h4_trend),
         "ema_state": ema_state, "flip_count_60m": flips,
-        "news_day": news, "picker_view": view, "picker_reason": reason, "gap_pct": _r(gap_pct),
+        "news_day": news, "event_day": event_labels(events, trade["ticker"])[0],
+        "event_type": event_labels(events, trade["ticker"])[1], "mover_expect": mover_label(movers, trade["ticker"]),
+        "picker_view": view, "picker_reason": reason, "gap_pct": _r(gap_pct),
         "higher_tf_state": higher, "daily_trend": d_trend, "daily_vs_sma50_pct": _r(d_pct),
         "trend_4h": h4_trend, "vs_4h_sma200_pct": _r(h4_pct), "trends_agreeing": agreeing,
         "ema9": _r(e, 4), "sma20": _r(s, 4), "ema9_sma20_gap_pct": _r(gap, 3), "sma20_slope_pct": _r(slope, 3),
@@ -521,7 +529,8 @@ def build_notes(todo: pd.DataFrame, m15: dict, daily: dict, hourly: dict, data_d
                 row = note_trade(trade.to_dict(), outcome, frame, dailies.get(ticker, daily_by_date(None)),
                                  closes4.get(ticker, pd.Series(dtype=float)),
                                  setups[setups["day"].astype(str) == day] if len(setups) else setups,
-                                 load_views(data_dir, day))
+                                 load_views(data_dir, day), events=load_events(data_dir, day),
+                                 movers=load_movers(data_dir, day))
             if row is not None and was_skipped:
                 entered, result = SKIP_REASONS.get(str(trade.get("outcome")), SKIP_REASONS["thin_stop"])
                 row.update({"entered": entered, "counterfactual_result": row["result"],
@@ -545,7 +554,8 @@ def summary(notes: pd.DataFrame) -> list[str]:
     if len(skipped):
         lines.append(f"  {len(skipped)} trade(s) skipped by the fill check would have made "
                      f"£{skipped['counterfactual_gbp'].sum():+.2f} if entered.")
-    for column in ("fill_room_band", "stop_pretested", "signal_intact", "regime", "news_day", "zone_formed_today"):
+    for column in ("fill_room_band", "stop_pretested", "signal_intact", "regime", "news_day", "event_day", "mover_expect",
+                   "zone_formed_today"):
         parts = []
         for value, part in notes.groupby(notes[column].fillna("blank").replace("", "blank")):
             parts.append(f"{value} {len(part)} (£{part['net_gbp'].sum():+.2f})")

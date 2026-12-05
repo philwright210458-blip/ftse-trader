@@ -15,10 +15,19 @@ weekdays, before the 07:06 morning picker, and save one file each under scan_dat
       expect    = Carry on, Turn back, Unclear (for today, open to close)
       confidence = 1-5 (recorded, not relied on)
 
-The morning picker reads both files. RESEARCH ONLY: nothing here changes the scanner's trades. The trade
+The morning picker reads both files. The trade
 notes record, for every trade, whether the share had a calendar event that day and what the movers agent
 expected; the daily moves file scores each Carry on / Turn back call against the share's open-to-close
 move. A missing or broken file just means "no research that day".
+
+Research skips (Phil chose "Act on it from Monday", 5 Dec 2026; settings research_skips_from and
+movers_min_confidence in config/scanner.json): from that date the scanner itself skips
+  * every idea on a share with Results or a Trading update today (calendar file), and
+  * an idea that goes against a strong movers call (confidence at least movers_min_confidence): a buy on a share
+    the movers agent expects to keep falling, or a sell on one it expects to keep rising (Carry on), or an idea in
+    the same direction as yesterday's move when it expects the move to Turn back.
+Skipped ideas are kept in setups.csv as excluded (conflict) rows with the reason, like the picker's filter,
+so what they would have done can still be replayed. Ex-dividend days, AGMs and Unclear calls are not skipped.
 """
 
 from __future__ import annotations
@@ -69,7 +78,7 @@ def load_events(data_dir: Path, day: str) -> dict[str, list[tuple[str, str]]] | 
 
 
 def load_movers(data_dir: Path, day: str) -> dict[str, dict] | None:
-    """ticker -> {"move_pct", "expect", "why", "news_type"} for the day, or None when there is no movers file."""
+    """ticker -> {"move_pct", "expect", "why", "news_type", "confidence"} for the day, or None when there is no movers file."""
     table = _read(research_path(data_dir, day, "movers.csv"))
     if table is None:
         return None
@@ -82,8 +91,12 @@ def load_movers(data_dir: Path, day: str) -> dict[str, dict] | None:
         except ValueError:
             move = None
         if ticker and expect and str(row.get("day", day)).strip() in ("", day):
+            try:
+                confidence = int(float(row.get("confidence", "")))
+            except ValueError:
+                confidence = None
             movers[ticker] = {"move_pct": move, "expect": expect, "why": str(row.get("why", "")).strip(),
-                              "news_type": str(row.get("news_type", "")).strip()}
+                              "news_type": str(row.get("news_type", "")).strip(), "confidence": confidence}
     return movers
 
 
@@ -111,3 +124,42 @@ def mover_right(expect: str, yesterday_move: float | None, open_to_close: float 
         return ""
     same_way = (yesterday_move > 0) == (open_to_close > 0)
     return "Yes" if same_way == (expect == "Carry on") else "No"
+
+
+SKIP_EVENTS = ("Results", "Trading update")
+
+
+def skip_reason(events: dict | None, movers: dict | None, ticker: str, direction: str,
+                min_confidence: int = 4) -> str:
+    """Why the scanner should skip this idea today ('' = no reason). direction is Long or Short."""
+    ticker = str(ticker).upper()
+    found = [e for e, _ in (events or {}).get(ticker, []) if e in SKIP_EVENTS]
+    if found:
+        return f"Calendar: {' and '.join(sorted(set(found))).lower()} today"
+    mover = (movers or {}).get(ticker)
+    if not mover or mover["expect"] not in ("Carry on", "Turn back") or not mover["move_pct"]:
+        return ""
+    if mover.get("confidence") is None or mover["confidence"] < min_confidence:
+        return ""
+    yesterday_up = mover["move_pct"] > 0
+    expect_up = yesterday_up if mover["expect"] == "Carry on" else not yesterday_up
+    if (direction == "Long") != expect_up:
+        word = "rise" if expect_up else "fall"
+        return f"Movers agent expects it to {word} today ({mover['expect'].lower()}, confidence {mover['confidence']})"
+    return ""
+
+
+def apply_research(setups: list, events: dict | None, movers: dict | None, min_confidence: int = 4) -> int:
+    """Exclude (as conflicts, with a note) ideas the research says to skip. Returns how many were newly excluded."""
+    skipped = 0
+    for setup in setups:
+        reason = skip_reason(events, movers, setup.ticker, setup.direction, min_confidence)
+        if not reason:
+            continue
+        if not setup.conflict:
+            skipped += 1
+            setup.conflict = True
+            setup.conflict_note = f"Research skip: {reason}."
+        else:
+            setup.conflict_note = f"{setup.conflict_note} Research skip: {reason}.".strip()
+    return skipped

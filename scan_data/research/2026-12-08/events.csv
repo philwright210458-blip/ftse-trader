@@ -1,0 +1,2 @@
+schema_version,day,observed_at,ticker,company,event,timing,detail,source
+1,2026-12-08,2026-12-08T06:51:00+00:00,BATS.L,British American Tobacco,Trading update,Before open,"FY26 pre-close trading update",https://www.hl.co.uk/shares/share-research/next-week-on-the-stock-market-07-12-2026

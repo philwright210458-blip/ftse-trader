@@ -1,0 +1,4 @@
+schema_version,day,observed_at,ticker,company,event,timing,detail,source
+1,2026-12-10,2026-12-10T06:51:57+00:00,ABF.L,Associated British Foods,Ex-dividend,Before open,"Final ex-dividend 42.3p",https://www.ii.co.uk/analysis-commentary/ftse-100-ex-dividend-dates-december-2026-ii541047
+1,2026-12-10,2026-12-10T06:51:57+00:00,SSE.L,SSE plc,Ex-dividend,Before open,"Interim ex-dividend 22.9p",https://www.ii.co.uk/analysis-commentary/ftse-100-ex-dividend-dates-december-2026-ii541047
+1,2026-12-10,2026-12-10T06:51:57+00:00,INVP.L,Investec,Ex-dividend,Before open,"Interim ex-dividend 18.5p",https://www.ii.co.uk/analysis-commentary/ftse-100-ex-dividend-dates-december-2026-ii541047

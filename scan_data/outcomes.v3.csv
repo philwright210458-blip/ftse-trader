@@ -10110,6 +10110,8 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-26T10:15:00+00:00|FAN.L|Long|2026-11-26 10:47:05|watch,2026-11-26,FAN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-09T10:00:00+00:00|FAN.L|Short|2026-12-09 10:32:14|watch,2026-12-09,FAN.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-10T08:00:00+00:00|FAN.L|Long|2026-12-10 08:32:27|watch,2026-12-10,FAN.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-16T08:15:00+00:00|FAN.L|Short|2026-12-16 08:47:25|watch,2026-12-16,FAN.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-18T09:15:00+00:00|FAN.L|Long|2026-12-18 09:47:19|watch,2026-12-18,FAN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-15T09:45:00+01:00|DOCS.L|Long|2026-10-15 10:03:11|full,2026-10-15,DOCS.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-15T10:15:00+01:00|DOCS.L|Short|2026-10-15 10:31:12|watch,2026-10-15,DOCS.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:00:00+01:00|DOCS.L|Short|2026-10-19 10:18:35|full,2026-10-19,DOCS.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10162,6 +10164,8 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-16T11:45:00+00:00|AO.L|Long|2026-11-16 12:15:59|watch,2026-11-16,AO.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-17T11:15:00+00:00|AO.L|Long|2026-11-17 11:47:23|watch,2026-11-17,AO.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-27T09:30:00+00:00|AO.L|Long|2026-11-27 10:02:32|watch,2026-11-27,AO.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-17T08:00:00+00:00|AO.L|Long|2026-12-17 08:32:18|watch,2026-12-17,AO.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T08:30:00+00:00|AO.L|Long|2026-12-18 09:02:12|watch,2026-12-18,AO.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-15T09:45:00+01:00|SVS.L|Long|2026-10-15 10:03:11|full,2026-10-15,SVS.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-19T09:45:00+01:00|SVS.L|Short|2026-10-19 10:03:41|full,2026-10-19,SVS.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:30:00+01:00|SVS.L|Long|2026-10-19 10:48:43|full,2026-10-19,SVS.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10184,11 +10188,14 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-19T11:45:00+00:00|MEGP.L|Short|2026-11-19 12:17:19|watch,2026-11-19,MEGP.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-03T09:30:00+00:00|MEGP.L|Long|2026-12-03 10:02:18|watch,2026-12-03,MEGP.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-15T09:15:00+00:00|MEGP.L|Short|2026-12-15 09:47:08|watch,2026-12-15,MEGP.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T11:30:00+00:00|MEGP.L|Long|2026-12-16 12:02:34|watch,2026-12-16,MEGP.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-15T09:45:00+01:00|PFD.L|Short|2026-10-15 10:03:11|full,2026-10-15,PFD.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T09:45:00+01:00|PFD.L|Long|2026-10-19 10:03:41|full,2026-10-19,PFD.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-27T09:15:00+00:00|PFD.L|Short|2026-10-27 09:32:24|watch,2026-10-27,PFD.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-02T08:15:00+00:00|PFD.L|Long|2026-11-02 08:47:43|watch,2026-11-02,PFD.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-03T08:00:00+00:00|PFD.L|Long|2026-11-03 08:32:03|watch,2026-11-03,PFD.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T08:15:00+00:00|PFD.L|Short|2026-12-18 08:47:17|watch,2026-12-18,PFD.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-18T08:30:00+00:00|PFD.L|Long|2026-12-18 09:02:12|watch,2026-12-18,PFD.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-15T09:45:00+01:00|FOUR.L|Long|2026-10-15 10:03:11|full,2026-10-15,FOUR.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-19T09:45:00+01:00|FOUR.L|Short|2026-10-19 10:03:41|full,2026-10-19,FOUR.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-30T10:30:00+00:00|FOUR.L|Short|2026-10-30 10:47:13|watch,2026-10-30,FOUR.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10197,6 +10204,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-13T09:15:00+00:00|FOUR.L|Short|2026-11-13 09:47:01|watch,2026-11-13,FOUR.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-19T08:00:00+00:00|FOUR.L|Long|2026-11-19 08:32:16|watch,2026-11-19,FOUR.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-04T09:15:00+00:00|FOUR.L|Long|2026-12-04 09:47:36|watch,2026-12-04,FOUR.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T12:45:00+00:00|FOUR.L|Long|2026-12-18 13:17:28|watch,2026-12-18,FOUR.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-15T09:45:00+01:00|HAS.L|Long|2026-10-15 10:03:11|full,2026-10-15,HAS.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:15:00+01:00|HAS.L|Long|2026-10-19 10:33:33|full,2026-10-19,HAS.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-22T08:15:00+01:00|HAS.L|Short|2026-10-22 08:32:30|watch,2026-10-22,HAS.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10275,6 +10283,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-10-19T09:45:00+01:00|COST.L|Long|2026-10-19 10:03:41|full,2026-10-19,COST.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-17T10:30:00+00:00|COST.L|Long|2026-11-17 11:02:16|watch,2026-11-17,COST.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-08T11:45:00+00:00|COST.L|Long|2026-12-08 12:17:22|watch,2026-12-08,COST.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T12:15:00+00:00|COST.L|Short|2026-12-18 12:47:18|watch,2026-12-18,COST.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T09:45:00+01:00|GFTU.L|Long|2026-10-19 10:03:41|full,2026-10-19,GFTU.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-22T13:00:00+01:00|GFTU.L|Long|2026-10-22 13:17:41|watch,2026-10-22,GFTU.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-27T08:45:00+00:00|GFTU.L|Short|2026-10-27 09:02:31|watch,2026-10-27,GFTU.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10335,6 +10344,9 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-13T08:45:00+00:00|VSVS.L|Short|2026-11-13 09:17:26|watch,2026-11-13,VSVS.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-17T10:45:00+00:00|VSVS.L|Long|2026-11-17 11:17:19|watch,2026-11-17,VSVS.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-14T08:30:00+00:00|VSVS.L|Short|2026-12-14 09:02:17|watch,2026-12-14,VSVS.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T08:15:00+00:00|VSVS.L|Long|2026-12-16 08:47:25|watch,2026-12-16,VSVS.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-16T09:30:00+00:00|VSVS.L|Short|2026-12-16 10:02:13|watch,2026-12-16,VSVS.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-17T12:00:00+00:00|VSVS.L|Long|2026-12-17 12:32:27|watch,2026-12-17,VSVS.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:00:00+01:00|GEN.L|Long|2026-10-19 10:18:35|full,2026-10-19,GEN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-12T10:45:00+00:00|GEN.L|Short|2026-11-12 11:17:37|watch,2026-11-12,GEN.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-08T08:15:00+00:00|GEN.L|Long|2026-12-08 08:47:38|watch,2026-12-08,GEN.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10357,6 +10369,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-10-29T08:15:00+00:00|GBG.L|Long|2026-10-29 08:32:59|watch,2026-10-29,GBG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-10T10:45:00+00:00|GBG.L|Long|2026-11-10 11:17:16|watch,2026-11-10,GBG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-04T11:30:00+00:00|GBG.L|Short|2026-12-04 12:02:21|watch,2026-12-04,GBG.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-17T08:15:00+00:00|GBG.L|Long|2026-12-17 08:47:23|watch,2026-12-17,GBG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:00:00+01:00|GAMA.L|Short|2026-10-19 10:18:35|full,2026-10-19,GAMA.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T10:15:00+01:00|GAMA.L|Short|2026-10-22 10:32:33|watch,2026-10-22,GAMA.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:15:00+01:00|EWG.L|Long|2026-10-19 10:33:33|full,2026-10-19,EWG.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10372,6 +10385,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-24T13:00:00+00:00|EWG.L|Short|2026-11-24 13:32:13|watch,2026-11-24,EWG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-07T08:45:00+00:00|EWG.L|Short|2026-12-07 09:17:19|watch,2026-12-07,EWG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-14T09:45:00+00:00|EWG.L|Long|2026-12-14 10:17:16|watch,2026-12-14,EWG.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T08:30:00+00:00|EWG.L|Short|2026-12-18 09:02:12|watch,2026-12-18,EWG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:15:00+01:00|GPE.L|Long|2026-10-19 10:33:33|full,2026-10-19,GPE.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:30:00+01:00|GPE.L|Short|2026-10-19 10:48:43|full,2026-10-19,GPE.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-20T09:45:00+01:00|GPE.L|Short|2026-10-20 10:04:05|full,2026-10-20,GPE.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10416,6 +10430,8 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-16T12:30:00+00:00|CSN.L|Long|2026-11-16 13:02:31|watch,2026-11-16,CSN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-07T09:45:00+00:00|CSN.L|Long|2026-12-07 10:17:18|watch,2026-12-07,CSN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-15T12:00:00+00:00|CSN.L|Short|2026-12-15 12:32:14|watch,2026-12-15,CSN.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T11:45:00+00:00|CSN.L|Short|2026-12-16 12:17:22|watch,2026-12-16,CSN.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-18T13:15:00+00:00|CSN.L|Short|2026-12-18 13:47:30|watch,2026-12-18,CSN.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-19T10:45:00+01:00|IPO.L|Long|2026-10-19 11:01:41|watch,2026-10-19,IPO.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-23T09:15:00+01:00|IPO.L|Short|2026-10-23 09:32:55|watch,2026-10-23,IPO.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-29T09:15:00+00:00|IPO.L|Long|2026-10-29 09:32:18|watch,2026-10-29,IPO.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10426,6 +10442,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-19T12:45:00+00:00|IPO.L|Long|2026-11-19 13:17:18|watch,2026-11-19,IPO.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-07T11:00:00+00:00|IPO.L|Long|2026-12-07 11:32:28|watch,2026-12-07,IPO.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-08T08:45:00+00:00|IPO.L|Short|2026-12-08 09:17:13|watch,2026-12-08,IPO.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T09:30:00+00:00|IPO.L|Short|2026-12-16 10:02:13|watch,2026-12-16,IPO.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-20T09:45:00+01:00|OXB.L|Long|2026-10-20 10:04:05|full,2026-10-20,OXB.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-20T11:00:00+01:00|OXB.L|Short|2026-10-20 11:16:41|watch,2026-10-20,OXB.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-21T09:45:00+01:00|OXB.L|Long|2026-10-21 10:03:48|full,2026-10-21,OXB.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10454,6 +10471,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-23T10:00:00+00:00|CWK.L|Short|2026-11-23 10:32:15|watch,2026-11-23,CWK.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-04T08:15:00+00:00|CWK.L|Long|2026-12-04 08:47:21|watch,2026-12-04,CWK.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-14T08:00:00+00:00|CWK.L|Long|2026-12-14 08:32:32|watch,2026-12-14,CWK.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T10:30:00+00:00|CWK.L|Short|2026-12-18 11:02:04|watch,2026-12-18,CWK.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-20T09:45:00+01:00|TPK.L|Short|2026-10-20 10:04:05|full,2026-10-20,TPK.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T10:00:00+01:00|TPK.L|Short|2026-10-22 10:17:41|watch,2026-10-22,TPK.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-27T09:30:00+00:00|TPK.L|Long|2026-10-27 09:47:24|watch,2026-10-27,TPK.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10477,6 +10495,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-12T13:15:00+00:00|BOWL.L|Short|2026-11-12 13:47:12|watch,2026-11-12,BOWL.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-13T12:30:00+00:00|BOWL.L|Long|2026-11-13 13:02:07|watch,2026-11-13,BOWL.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-25T08:15:00+00:00|BOWL.L|Long|2026-11-25 08:47:30|watch,2026-11-25,BOWL.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-17T08:45:00+00:00|BOWL.L|Short|2026-12-17 09:17:42|watch,2026-12-17,BOWL.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-20T09:45:00+01:00|BMY.L|Short|2026-10-20 10:04:05|full,2026-10-20,BMY.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T09:45:00+01:00|BMY.L|Long|2026-10-22 10:02:15|watch,2026-10-22,BMY.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-10T08:45:00+00:00|BMY.L|Long|2026-11-10 09:17:28|watch,2026-11-10,BMY.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10487,6 +10506,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-12-03T10:00:00+00:00|BMY.L|Short|2026-12-03 10:32:27|watch,2026-12-03,BMY.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-11T12:30:00+00:00|BMY.L|Long|2026-12-11 13:02:18|watch,2026-12-11,BMY.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-15T08:30:00+00:00|BMY.L|Short|2026-12-15 09:02:17|watch,2026-12-15,BMY.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-17T14:30:00+00:00|BMY.L|Short|2026-12-17 15:02:30|watch,2026-12-17,BMY.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-20T09:45:00+01:00|ZIG.L|Short|2026-10-20 10:04:05|full,2026-10-20,ZIG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T09:15:00+01:00|ZIG.L|Long|2026-10-22 09:32:34|watch,2026-10-22,ZIG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-23T08:45:00+01:00|ZIG.L|Short|2026-10-23 09:02:33|watch,2026-10-23,ZIG.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10501,6 +10521,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-24T09:15:00+00:00|ZIG.L|Long|2026-11-24 09:47:14|watch,2026-11-24,ZIG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-30T12:00:00+00:00|ZIG.L|Short|2026-11-30 12:32:15|watch,2026-11-30,ZIG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-30T14:30:00+00:00|ZIG.L|Long|2026-11-30 15:02:17|watch,2026-11-30,ZIG.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-17T09:00:00+00:00|ZIG.L|Short|2026-12-17 09:32:18|watch,2026-12-17,ZIG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-20T09:45:00+01:00|TEP.L|Long|2026-10-20 10:04:05|full,2026-10-20,TEP.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-22T12:30:00+01:00|TEP.L|Long|2026-10-22 12:47:39|watch,2026-10-22,TEP.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-12T10:45:00+00:00|TEP.L|Long|2026-11-12 11:17:37|watch,2026-11-12,TEP.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10519,6 +10540,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-16T09:15:00+00:00|JUP.L|Short|2026-11-16 09:47:14|watch,2026-11-16,JUP.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-27T10:00:00+00:00|JUP.L|Short|2026-11-27 10:32:13|watch,2026-11-27,JUP.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-14T12:00:00+00:00|JUP.L|Short|2026-12-14 12:32:17|watch,2026-12-14,JUP.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T09:30:00+00:00|JUP.L|Long|2026-12-16 10:02:13|watch,2026-12-16,JUP.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-21T09:45:00+01:00|SRP.L|Long|2026-10-21 10:03:48|full,2026-10-21,SRP.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-22T09:45:00+01:00|SRP.L|Short|2026-10-22 10:02:15|watch,2026-10-22,SRP.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-29T08:15:00+00:00|SRP.L|Long|2026-10-29 08:32:59|watch,2026-10-29,SRP.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10537,6 +10559,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-10-27T10:15:00+00:00|DLN.L|Long|2026-10-27 10:32:27|watch,2026-10-27,DLN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-28T08:30:00+00:00|DLN.L|Short|2026-10-28 08:47:33|watch,2026-10-28,DLN.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-27T08:00:00+00:00|DLN.L|Short|2026-11-27 08:32:14|watch,2026-11-27,DLN.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-18T10:45:00+00:00|DLN.L|Long|2026-12-18 11:17:17|watch,2026-12-18,DLN.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-22T08:30:00+01:00|CURY.L|Short|2026-10-22 08:47:24|watch,2026-10-22,CURY.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-23T13:30:00+01:00|CURY.L|Short|2026-10-23 13:47:33|watch,2026-10-23,CURY.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-10T09:30:00+00:00|CURY.L|Short|2026-11-10 10:02:16|watch,2026-11-10,CURY.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10554,6 +10577,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-16T13:30:00+00:00|HFG.L|Short|2026-11-16 14:02:27|watch,2026-11-16,HFG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-04T14:00:00+00:00|HFG.L|Long|2026-12-04 14:32:34|watch,2026-12-04,HFG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-08T08:30:00+00:00|HFG.L|Short|2026-12-08 09:02:20|watch,2026-12-08,HFG.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T13:15:00+00:00|HFG.L|Long|2026-12-16 13:47:36|watch,2026-12-16,HFG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-22T08:45:00+01:00|SRE.L|Long|2026-10-22 09:02:48|watch,2026-10-22,SRE.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-27T09:30:00+00:00|SRE.L|Long|2026-10-27 09:47:24|watch,2026-10-27,SRE.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-04T08:00:00+00:00|SRE.L|Long|2026-11-04 08:32:12|watch,2026-11-04,SRE.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10564,6 +10588,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-10-30T10:00:00+00:00|AVON.L|Long|2026-10-30 10:17:28|watch,2026-10-30,AVON.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-03T08:00:00+00:00|AVON.L|Short|2026-11-03 08:32:03|watch,2026-11-03,AVON.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-30T09:15:00+00:00|AVON.L|Short|2026-11-30 09:47:16|watch,2026-11-30,AVON.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T08:30:00+00:00|AVON.L|Short|2026-12-16 09:02:23|watch,2026-12-16,AVON.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T09:15:00+01:00|ELM.L|Short|2026-10-22 09:32:34|watch,2026-10-22,ELM.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T09:45:00+01:00|ELM.L|Long|2026-10-22 10:02:15|watch,2026-10-22,ELM.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-26T09:30:00+00:00|ELM.L|Short|2026-10-26 09:47:41|watch,2026-10-26,ELM.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10576,6 +10601,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-12-10T08:30:00+00:00|ELM.L|Short|2026-12-10 09:02:19|watch,2026-12-10,ELM.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-11T10:45:00+00:00|ELM.L|Short|2026-12-11 11:17:18|watch,2026-12-11,ELM.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-15T10:15:00+00:00|ELM.L|Short|2026-12-15 10:47:12|watch,2026-12-15,ELM.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-17T10:15:00+00:00|ELM.L|Short|2026-12-17 10:47:02|watch,2026-12-17,ELM.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-22T09:30:00+01:00|BKG.L|Long|2026-10-22 09:47:21|watch,2026-10-22,BKG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-03T11:45:00+00:00|BKG.L|Long|2026-11-03 12:17:07|watch,2026-11-03,BKG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-16T09:30:00+00:00|BKG.L|Short|2026-11-16 10:02:38|watch,2026-11-16,BKG.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10648,6 +10674,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-17T12:15:00+00:00|MAB.L|Short|2026-11-17 12:47:04|watch,2026-11-17,MAB.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-23T12:15:00+00:00|MAB.L|Long|2026-11-23 12:47:19|watch,2026-11-23,MAB.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-01T09:45:00+00:00|MAB.L|Long|2026-12-01 10:17:34|watch,2026-12-01,MAB.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T09:15:00+00:00|MAB.L|Short|2026-12-18 09:47:19|watch,2026-12-18,MAB.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-23T13:30:00+01:00|ASHM.L|Short|2026-10-23 13:47:33|watch,2026-10-23,ASHM.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-10-26T11:45:00+00:00|BREE.L|Short|2026-10-26 12:02:36|watch,2026-10-26,BREE.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-25T08:15:00+00:00|BREE.L|Long|2026-11-25 08:47:30|watch,2026-11-25,BREE.L,Long,1,nodata,missing_coverage,,,,,,False
@@ -10689,6 +10716,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-12-01T08:00:00+00:00|CVSG.L|Short|2026-12-01 08:32:22|watch,2026-12-01,CVSG.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-10T12:30:00+00:00|CVSG.L|Long|2026-12-10 13:02:23|watch,2026-12-10,CVSG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-15T11:45:00+00:00|CVSG.L|Short|2026-12-15 12:17:33|watch,2026-12-15,CVSG.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-18T09:15:00+00:00|CVSG.L|Long|2026-12-18 09:47:19|watch,2026-12-18,CVSG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-10-28T10:45:00+00:00|WIX.L|Short|2026-10-28 11:02:10|watch,2026-10-28,WIX.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-09T10:00:00+00:00|WIX.L|Short|2026-11-09 10:31:57|watch,2026-11-09,WIX.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-12T13:00:00+00:00|WIX.L|Short|2026-11-12 13:32:26|watch,2026-11-12,WIX.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10727,6 +10755,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-11-13T09:00:00+00:00|GRI.L|Long|2026-11-13 09:32:15|watch,2026-11-13,GRI.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-13T10:45:00+00:00|RPI.L|Long|2026-11-13 11:17:11|watch,2026-11-13,RPI.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-18T08:15:00+00:00|WIZZ.L|Long|2026-11-18 08:47:18|watch,2026-11-18,WIZZ.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-16T13:15:00+00:00|WIZZ.L|Short|2026-12-16 13:47:36|watch,2026-12-16,WIZZ.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-19T08:45:00+00:00|AJB.L|Long|2026-11-19 09:17:18|watch,2026-11-19,AJB.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-23T12:30:00+00:00|MGAM.L|Short|2026-11-23 13:02:36|watch,2026-11-23,MGAM.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-12-02T13:15:00+00:00|MGAM.L|Short|2026-12-02 13:47:30|watch,2026-12-02,MGAM.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10736,6 +10765,7 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-12-07T11:30:00+00:00|TATE.L|Long|2026-12-07 12:02:17|watch,2026-12-07,TATE.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-08T09:30:00+00:00|TATE.L|Long|2026-12-08 10:02:17|watch,2026-12-08,TATE.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-10T08:45:00+00:00|TATE.L|Long|2026-12-10 09:17:15|watch,2026-12-10,TATE.L,Long,1,nodata,missing_coverage,,,,,,False
+2026-12-18T11:15:00+00:00|TATE.L|Short|2026-12-18 11:47:05|watch,2026-12-18,TATE.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-26T10:15:00+00:00|GNC.L|Long|2026-11-26 10:47:05|watch,2026-11-26,GNC.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-11-27T12:00:00+00:00|HIK.L|Short|2026-11-27 12:32:24|watch,2026-11-27,HIK.L,Short,1,nodata,missing_coverage,,,,,,False
 2026-11-30T11:30:00+00:00|BYIT.L|Short|2026-11-30 12:02:13|watch,2026-11-30,BYIT.L,Short,1,nodata,missing_coverage,,,,,,False
@@ -10745,3 +10775,5 @@ key,day,ticker,direction,horizon,status,outcome,fill,exit_price,exit_time,r_gros
 2026-12-14T13:00:00+00:00|THG.L|Long|2026-12-14 13:32:16|watch,2026-12-14,THG.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-04T09:15:00+00:00|QLT.L|Long|2026-12-04 09:47:36|watch,2026-12-04,QLT.L,Long,1,nodata,missing_coverage,,,,,,False
 2026-12-15T08:00:00+00:00|KLR.L|Short|2026-12-15 08:32:10|watch,2026-12-15,KLR.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-16T08:30:00+00:00|MTO.L|Short|2026-12-16 09:02:23|watch,2026-12-16,MTO.L,Short,1,nodata,missing_coverage,,,,,,False
+2026-12-17T14:00:00+00:00|MTO.L|Short|2026-12-17 14:32:15|watch,2026-12-17,MTO.L,Short,1,nodata,missing_coverage,,,,,,False
